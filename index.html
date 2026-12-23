@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hẹn hò tối nay nha 💕</title>
+<meta name="claude:search" content="Thiệp mời hẹn hò dễ thương bằng tiếng Việt, có lịch trình buổi đi chơi từ chiều đến tối và nút đồng ý kèm tim bay. Màu hồng, dạng vé hẹn.">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffd9e4;--card:#fffafc;--ink:#5b2340;--soft:#94607a;--hot:#e8467c;--line:#f4b6cb;--mint:#d9f3e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#2a1220;--card:#3b1b2e;--ink:#ffe3ee;--soft:#d9a5bc;--hot:#ff6b9d;--line:#7a3b5a;--mint:#1f4a3d}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#2a1220;--card:#3b1b2e;--ink:#ffe3ee;--soft:#d9a5bc;--hot:#ff6b9d;--line:#7a3b5a;--mint:#1f4a3d}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg) radial-gradient(var(--line) 2px,transparent 2px) 0 0/28px 28px;color:var(--ink);font:500 16px/1.5 Quicksand,system-ui,sans-serif;padding:24px 14px}
+main{max-width:420px;margin:auto;background:var(--card);border-radius:28px;border:3px solid var(--line);padding:28px 22px;box-shadow:0 14px 0 var(--line);text-align:center}
+.bear{font-size:52px}
+h1{font:400 2.1rem/1.4 Pacifico,cursive;color:var(--hot)}
+ol{list-style:none;padding:0;margin:22px 0;text-align:left}
+li{display:flex;gap:14px;align-items:center;padding:14px 0;border-top:2px dashed var(--line)}
+li i{font-style:normal;font-size:30px}
+li b{display:block;color:var(--hot)}
+li small{display:block;color:var(--soft);font-size:.86rem}
+button{font:700 1.15rem Quicksand,system-ui,sans-serif;border-radius:99px;border:0;cursor:pointer;padding:14px 26px;margin:6px}
+#yes{background:var(--hot);color:var(--card);transition:transform .2s}
+#no{background:transparent;color:var(--soft);border:2px solid var(--line);font-size:.95rem}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#done{display:none;background:var(--mint);border-radius:20px;padding:18px;margin-top:8px;font-weight:700}
+.heart{position:fixed;bottom:-40px;pointer-events:none;animation:up 3s ease-in forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.heart{display:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="bear">🧸💐</div>
+<h1>Tối nay đi chơi với anh nha bé iuu</h1>
+<p>Anh lên lịch hết rồi, bé iuuu chỉ cần xinh thôi 🥰</p>
+<ol>
+<li><i>🛵</i><div><b>15:00</b>Anh xuất phát đón bé iuuu<small>Chuẩn bị sẵn sàng nha</small></div></li>
+<li><i>💻</i><div><b>Đến khoảng 17:00 – 17:30</b>Đưa bé iuuu đi sửa máy tính<small>Máy khỏe lại, bé iuuu vui lại</small></div></li>
+<li><i>🍖</i><div><b>18:00 – 18:30</b>Đi ăn đồ nướng<small>Anh nướng, bé iuuu ăn</small></div></li>
+<li><i>☕</i><div><b>20:00 – 20:30 đến 22:00</b>Uống cà phê, tâm sự<small>Ngồi cạnh nhau thêm chút nữa</small></div></li>
+</ol>
+<div id="ask">
+<button id="yes">Bé iuuu đồng ý 💖</button>
+<button id="no">Để bé iuuu suy nghĩ</button>
+</div>
+<div id="done" role="status">Yeahhh! Chốt kèo rồi nha 🎉<br>15:00 anh xuất phát đón bé iuuu. Chụp màn hình này gửi anh để xác nhận nhé 💌</div>
+</main>
+<script>
+const y=document.getElementById('yes'),n=document.getElementById('no');
+let s=1,i=0;
+const t=['Suy nghĩ lại đi mà 🥺','Có đồ nướng đó nha 🍖','Anh bao hết luôn 😚','Thôi bấm nút hồng đi 💕'];
+n.onclick=()=>{n.textContent=t[i++%t.length];s=Math.min(s+.12,1.5);y.style.transform='scale('+s+')'};
+y.onclick=()=>{document.getElementById('ask').style.display='none';const d=document.getElementById('done');d.style.display='block';d.scrollIntoView({block:'nearest'});
+for(let k=0;k<40;k++){const h=document.createElement('span');h.className='heart';h.textContent=['💖','💕','🌸','✨'][k%4];h.style.left=Math.random()*95+'vw';h.style.fontSize=18+Math.random()*22+'px';h.style.animationDelay=Math.random()*1.5+'s';document.body.append(h);setTimeout(()=>h.remove(),5000)}};
+</script>
+</body>
+</html>
